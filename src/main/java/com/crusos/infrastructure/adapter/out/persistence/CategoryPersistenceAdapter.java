@@ -3,7 +3,7 @@ package com.crusos.infrastructure.adapter.out.persistence;
 import com.crusos.domain.model.Category;
 import com.crusos.domain.port.out.CategoryRepositoryPort;
 import com.crusos.infrastructure.adapter.out.persistence.entity.CategoryEntity;
-import com.crusos.infrastructure.adapter.out.persistence.repository.JpaCategoryRepository;
+import com.crusos.infrastructure.adapter.out.persistence.repository.CategoryRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -15,29 +15,29 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class CategoryPersistenceAdapter implements CategoryRepositoryPort {
 
-    private final JpaCategoryRepository jpaCategoryRepository;
+    private final CategoryRepository categoryRepository;
 
     @Override
     public List<Category> findAll() {
-        return jpaCategoryRepository.findAll().stream()
+        return categoryRepository.findAll().stream()
                 .map(this::toDomain)
                 .collect(Collectors.toList());
     }
 
     @Override
     public Optional<Category> findById(Long id) {
-        return jpaCategoryRepository.findById(id).map(this::toDomain);
+        return categoryRepository.findById(id).map(this::toDomain);
     }
 
     @Override
     public Category save(Category category) {
         CategoryEntity entity = toEntity(category);
-        return toDomain(jpaCategoryRepository.save(entity));
+        return toDomain(categoryRepository.save(entity));
     }
 
     @Override
     public void deleteById(Long id) {
-        jpaCategoryRepository.deleteById(id);
+        categoryRepository.deleteById(id);
     }
 
     public Category toDomain(CategoryEntity entity) {

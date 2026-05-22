@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface JpaCourseRepository extends JpaRepository<CourseEntity, Long> {
+public interface CourseRepository extends JpaRepository<CourseEntity, Long> {
     List<CourseEntity> findByIsActiveTrue();
     List<CourseEntity> findByCategoryIdAndIsActiveTrue(Long categoryId);
     Optional<CourseEntity> findByIdAndIsActiveTrue(Long id);

@@ -3,7 +3,7 @@ package com.crusos.infrastructure.adapter.out.persistence;
 import com.crusos.domain.model.Admin;
 import com.crusos.domain.port.out.AdminRepositoryPort;
 import com.crusos.infrastructure.adapter.out.persistence.entity.AdminEntity;
-import com.crusos.infrastructure.adapter.out.persistence.repository.JpaAdminRepository;
+import com.crusos.infrastructure.adapter.out.persistence.repository.AdminRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -13,17 +13,17 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class AdminPersistenceAdapter implements AdminRepositoryPort {
 
-    private final JpaAdminRepository jpaAdminRepository;
+    private final AdminRepository adminRepository;
 
     @Override
     public Optional<Admin> findByEmail(String email) {
-        return jpaAdminRepository.findByEmail(email).map(this::toDomain);
+        return adminRepository.findByEmail(email).map(this::toDomain);
     }
 
     @Override
     public Admin save(Admin admin) {
         AdminEntity entity = toEntity(admin);
-        return toDomain(jpaAdminRepository.save(entity));
+        return toDomain(adminRepository.save(entity));
     }
 
     private Admin toDomain(AdminEntity entity) {

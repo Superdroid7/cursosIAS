@@ -1,7 +1,7 @@
 package com.crusos.infrastructure.adapter.in.web;
 
 import com.crusos.infrastructure.adapter.out.persistence.entity.AdminEntity;
-import com.crusos.infrastructure.adapter.out.persistence.repository.JpaAdminRepository;
+import com.crusos.infrastructure.adapter.out.persistence.repository.AdminRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Profile;
 import org.springframework.http.ResponseEntity;
@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class SetupController {
 
-    private final JpaAdminRepository adminRepository;
+    private final AdminRepository adminRepository;
     private final PasswordEncoder passwordEncoder;
 
     @PostMapping("/admin")
