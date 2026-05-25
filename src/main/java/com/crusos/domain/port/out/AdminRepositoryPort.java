@@ -5,5 +5,6 @@ import java.util.Optional;
 
 public interface AdminRepositoryPort {
     Optional<Admin> findByEmail(String email);
+    Optional<Admin> findByEmailOrUsername(String email, String username);
     Admin save(Admin admin);
 }

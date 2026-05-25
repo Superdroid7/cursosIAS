@@ -11,6 +11,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class Admin {
     private Long id;
+    private String username;
     private String email;
     private String passwordHash;
     private String role;

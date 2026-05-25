@@ -21,6 +21,11 @@ public class AdminPersistenceAdapter implements AdminRepositoryPort {
     }
 
     @Override
+    public Optional<Admin> findByEmailOrUsername(String email, String username) {
+        return adminRepository.findByEmailOrUsername(email, username).map(this::toDomain);
+    }
+
+    @Override
     public Admin save(Admin admin) {
         AdminEntity entity = toEntity(admin);
         return toDomain(adminRepository.save(entity));
@@ -30,6 +35,7 @@ public class AdminPersistenceAdapter implements AdminRepositoryPort {
         if (entity == null) return null;
         return Admin.builder()
                 .id(entity.getId())
+                .username(entity.getUsername())
                 .email(entity.getEmail())
                 .passwordHash(entity.getPasswordHash())
                 .role(entity.getRole())
@@ -40,6 +46,7 @@ public class AdminPersistenceAdapter implements AdminRepositoryPort {
         if (admin == null) return null;
         return AdminEntity.builder()
                 .id(admin.getId())
+                .username(admin.getUsername())
                 .email(admin.getEmail())
                 .passwordHash(admin.getPasswordHash())
                 .role(admin.getRole())

@@ -20,11 +20,11 @@ public class AuthUseCase {
     private final JwtService jwtService;
     private final RevokedTokenRepository revokedTokenRepository;
 
-    public String login(String email, String password) {
+    public String login(String usernameOrEmail, String password) {
         authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(email, password)
+                new UsernamePasswordAuthenticationToken(usernameOrEmail, password)
         );
-        UserDetails userDetails = userDetailsService.loadUserByUsername(email);
+        UserDetails userDetails = userDetailsService.loadUserByUsername(usernameOrEmail);
         return jwtService.generateToken(userDetails);
     }
 

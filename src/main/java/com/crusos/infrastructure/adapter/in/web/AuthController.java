@@ -22,7 +22,7 @@ public class AuthController {
     @PostMapping("/login")
     @Operation(summary = "Iniciar Sesión", description = "Recibe email y password, retorna un token JWT válido por 24 horas.")
     public ResponseEntity<AuthResponse> login(@RequestBody LoginRequest request) {
-        String token = authUseCase.login(request.getEmail(), request.getPassword());
+        String token = authUseCase.login(request.getUsernameOrEmail(), request.getPassword());
         return ResponseEntity.ok(new AuthResponse(token));
     }
 

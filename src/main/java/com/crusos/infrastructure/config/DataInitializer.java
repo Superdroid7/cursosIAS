@@ -23,6 +23,7 @@ public class DataInitializer implements CommandLineRunner {
         
         if (existingAdmin.isEmpty()) {
             Admin defaultAdmin = Admin.builder()
+                    .username("admin")
                     .email(defaultEmail)
                     .passwordHash(passwordEncoder.encode("admin123"))
                     .role("ADMIN")
