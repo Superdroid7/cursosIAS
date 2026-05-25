@@ -26,14 +26,4 @@ public class AuthController {
         return ResponseEntity.ok(new AuthResponse(token));
     }
 
-    @PostMapping("/logout")
-    @SecurityRequirement(name = "bearerAuth")
-    @Operation(summary = "Cerrar Sesión", description = "Invalida el token actual enviándolo a la lista negra.")
-    public ResponseEntity<Void> logout(HttpServletRequest request) {
-        String authHeader = request.getHeader("Authorization");
-        if (authHeader != null && authHeader.startsWith("Bearer ")) {
-            authUseCase.logout(authHeader);
-        }
-        return ResponseEntity.noContent().build();
-    }
 }
